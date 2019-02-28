@@ -1,4 +1,4 @@
-A JavaScript based Library for interacting with ARMRd based on bitcoind-rpc.js
+A JavaScript Library for interacting with ARMRd based on bitcoind-rpc.js
 ===============================================================================
 
 [![NPM Package](https://img.shields.io/npm/v/bitcoind-rpc.svg?style=flat-square)](https://www.npmjs.org/package/bitcoind-rpc)
