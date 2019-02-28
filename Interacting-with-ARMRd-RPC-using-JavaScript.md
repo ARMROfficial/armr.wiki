@@ -31,7 +31,7 @@ var run = function() {
   };
 
   // config can also be an url, e.g.:
-  // var config = 'http://user:pass@127.0.0.1:17570';
+  // var config = 'http://armruser:armrpass@127.0.0.1:17570';
 
   var rpc = new RpcClient(config);
 
