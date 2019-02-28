@@ -34,6 +34,13 @@ Build with autotools:
     ./configure --without-gui
     make
 
+Now the system is compiled. You can copy ARMRd file to the place that you want. Go to the desired folder and do:
+
+```
+cp ~/armr/src/ARMRd .
+```
+
+
 #### Issues
 
 **Ubuntu 18.04**
