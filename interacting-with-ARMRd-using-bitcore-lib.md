@@ -63,12 +63,6 @@ server=1
 irc=1
 upnp=1
 
-# Make sure port & rpcport matches the
-# bitcore.config.json ports for BTC mainnet
-
-# if using Bitcoin Core v0.17+ prefix
-# [main]
-
 port=16560
 rpcport=17570
 rpcallowip=127.0.0.1
