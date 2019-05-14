@@ -3,8 +3,8 @@
 ### 1. Creating a raw transaction, signing and broadcasting it to the network.
 ### 2. Checking balance
 ### 3. Sending ARMR to a public address
-### 4. Sening ARMR to a stealth address\
- 
+### 4. Sening ARMR to a stealth address
+ \
 **1. Creating a raw transaction, signing and broadcasting it to the network.**
 
 ***
@@ -37,7 +37,8 @@ Result:\
 `
 \
 **b) createrawtransaction**\
-We need to choose some blocks with sufficient amount from the result of listunspent with amount not exceeding the balance to make the transaction.\
+We need to choose some blocks with sufficient amount from the result of listunspent with amount not exceeding the balance to make the transaction.
+\
 `
 ./ARMRd createrawtransaction
     '[{
@@ -45,7 +46,7 @@ We need to choose some blocks with sufficient amount from the result of listunsp
         "vout" : <vout>
     }]'
     '{"<recipient_address>": <amount_to_send>, "<sender_address>": <amount_change>}'
-`\
+`
 
 Example:\
 `
@@ -61,9 +62,10 @@ Result:\
 `0100000001e34ac1e2baac09c366fce1c2245536bda8f7db0f6685862aecf53ebd69f9a89c0000000000ffffffff02a0252600000000001976a914d90d36e98f62968d2bc9bbd68107564a156a9bcf88ac50622500000000001976a91407bdb518fa2e6089fd810235cf1100c9c13d1fd288ac00000000`
 \
 **c) signrawtransaction**\
-signs the transaction in the serialized transaction format using private keys stored in the wallet or provided in the call.\
+signs the transaction in the serialized transaction format using private keys stored in the wallet or provided in the call.
+
 `
-./ARMRd signrawtransaction <hex_createrawtransaction>`\
+./ARMRd signrawtransaction <hex_createrawtransaction>`
 
 Example:\
 `
@@ -90,14 +92,37 @@ Example:\
 Result:\
 `ae74538baa914f3799081ba78429d5d84f36a0127438e9f721dff584ac17b346
 `
-\
+
 
 ***
-## 2. Checking balance\
+## 2. Checking balance
 `./ARMRd getbalance`\
 Result:\
-`903.87633399`\
-## 2. Checking balance\
-`./ARMRd getbalance`\
+`903.87633399`
+## 3. Sending ARMR to a public address
+`./ARMRd sendtoaddress <ARMRaddress> <amount> [narration] [comment] [comment-to]
+<amount> is a real and is rounded to the nearest 0.000001
+requires wallet passphrase to be set with walletpassphrase first
+`\
+Example:\
+`./ARMRd sendtoaddress "Ae4HGmnUaq6YKqwhRQ7wLaDfjPPSvG2zwX" 290`\
 Result:\
-`903.87633399`\
+`8f53564ae39002052a5019be1f73f7a5563993908e20410982c001f91dc99a44`
+
+
+***
+## 4. Sending ARMR to a stealth address
+`sendtostealthaddress <stealth_address> <amount> [narration] [comment] [comment-to]
+<amount> is a real and is rounded to the nearest 0.000001
+requires wallet passphrase to be set with walletpassphrase first`\
+Example:\
+`./ARMRd sendtostealthaddress "smYikodFc55AC4rQCDUmCwG5LUezyxBus18HCkK3TWeVKvauiBDqis8NBBmZa4Ln6gAAswngxZc1Qrgh586F3FNetD396AD4wTCd6J" 130`\
+Result:\
+`8f53564ae39002052a5019be1f73f7a5563993908e20410982c001f91dc99a44`\
+
+**To get a list of all available RPC Calls**\
+`./ARMRd help`
+
+**To get help for a specific command**\
+`./ARMRd help sendtoaddress`
+
